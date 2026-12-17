@@ -1,7 +1,20 @@
 # gmail-label-and-summary-agent
 
-AI agent that manages my Gmail inbox.
+AI agent that manages my Gmail inbox. Python version using the Gmail API and Claude.
 
-- Reads my inbox and sorts new email into five color-coded labels: School, Jobs, Banking, Security and Shopping
-- Sends a short daily summary at 7:47am Dubai time, with what needs a reply, deadlines and security alerts
-- Only reads and labels. It can never send, reply, forward, delete or unsubscribe as me unless I tell it to
+## What it does
+- Reads recent inbox email and sorts it into five labels: School, Jobs, Banking, Security and Shopping
+- Writes a short daily summary (needs a reply, deadlines, security alerts, junk candidates) and saves it as a Gmail draft addressed to me
+- Lists junk candidates but never touches them
+
+## Safety rules
+- It can never send, reply, forward, trash, delete or unsubscribe. The code has no path for any of these
+- The only changes it makes to my inbox are adding labels and saving one draft to myself
+
+## Files
+- `email_agent.py`: the agent
+- `get_token.py`: one-time Google sign-in helper
+- `requirements.txt`: Python packages needed
+
+## Setup
+The steps are in the comments at the top of `email_agent.py`. Credentials and tokens are never stored in this repo.
